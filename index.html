@@ -1864,6 +1864,10 @@ let state = {
 const BASE_ITEMS = ITEMS.map(it => JSON.parse(JSON.stringify(it)));
 
 const R2_BASE = "https://pub-03e95e6ef62b44b9acd8ca425b778fa8.r2.dev/";
+const PUBLIC_EXTERNAL_URLS = {
+  "como-se-divertian": "https://mercaba.org/SANLUIS/ALiteratura/Literatura%20contempor%C3%A1nea/Asimov,%20Issac/C%C3%B3mo%20se%20divert%C3%ADan.pdf",
+  "sensacion-poder": "https://www.mercaba.org/SANLUIS/ALiteratura/Literatura%20contempor%C3%A1nea/Asimov,%20Issac/La%20sensaci%C3%B3n%20de%20poder.pdf"
+};
 const IS_PUBLIC_WEB = location.protocol !== "file:" && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
 
 if (IS_PUBLIC_WEB) {
@@ -1879,18 +1883,20 @@ function getMergedItems() {
   let items = BASE_ITEMS.map(base => {
     const patch = state.edits[base.id];
     const merged = patch ? { ...base, ...patch } : { ...base };
+    merged._coverBase = base.files[0].href.replace(/^\.\/(PDF|Word)\//, "").replace(/\.(pdf|docx)$/i, "");
     if (IS_PUBLIC_WEB) {
+      const extUrl = PUBLIC_EXTERNAL_URLS[base.id];
       merged.files = merged.files
         .filter(f => f.type === "primary")
         .map(f => ({
           ...f,
-          href: f.href.replace(/^\.\/PDF\//, R2_BASE)
+          href: extUrl || f.href.replace(/^\.\/PDF\//, R2_BASE)
         }));
     }
     return merged;
   });
   if (IS_PUBLIC_WEB) {
-    items = items.filter(it => it.id === "contes-curts" || (it.format !== "Tutoria" && it.author === "Xavier Alsina Claramunt"));
+    items = items.filter(it => it.id === "contes-curts" || Boolean(PUBLIC_EXTERNAL_URLS[it.id]) || (it.format !== "Tutoria" && it.author === "Xavier Alsina Claramunt"));
   }
   return items;
 }
@@ -1986,6 +1992,7 @@ document.getElementById("searchInput").addEventListener("input", e => {
 const COVER_EXTS = ["webp", "png", "jpg", "jpeg"];
 
 function getCoverBase(item) {
+  if (item._coverBase) return item._coverBase;
   const firstHref = item.files[0].href;
   return firstHref.replace(/^.*\//, "").replace(/\.(pdf|docx)$/i, "");
 }
