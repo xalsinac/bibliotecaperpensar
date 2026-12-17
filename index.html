@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca · Lectures per pensar</title>
+<style>
+  :root {
+    --bg: #f4efe6;
+    --bg-elevated: #fbf8f3;
+    --surface: #ffffff;
+    --ink: #1a1b1e;
+    --ink-soft: #57534e;
+    --ink-faint: #8a837a;
+    --rule: #dfd7c8;
+    --rule-strong: #c8bda9;
+    --accent: #8c2d19;
+    --accent-soft: #f6e7e3;
+    --gold: #a67c37;
+    --done: #286446;
+    --done-bg: #e4f3ea;
+    --shelf-shadow: rgba(45, 34, 20, 0.14);
+    --modal-backdrop: rgba(20, 18, 15, 0.58);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #131417;
+    --bg-elevated: #1b1d22;
+    --surface: #21242b;
+    --ink: #f1ede6;
+    --ink-soft: #a6a095;
+    --ink-faint: #746f67;
+    --rule: #2d3038;
+    --rule-strong: #3e424d;
+    --accent: #d97757;
+    --accent-soft: #2e201b;
+    --gold: #d4a657;
+    --done: #58b985;
+    --done-bg: #182b21;
+    --shelf-shadow: rgba(0, 0, 0, 0.55);
+    --modal-backdrop: rgba(5, 6, 8, 0.78);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(120, 100, 75, 0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* ===== MASTHEAD EDITORIAL ===== */
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--rule);
+    padding: 2.2rem 1.8rem 1.4rem;
+  }
+
+  .masthead-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .masthead-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    margin-top: 0.35rem;
+  }
+
+  .masthead-right {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .counter-box {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.5rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .counter-box strong {
+    color: var(--ink);
+    font-family: var(--mono);
+  }
+
+  .theme-toggle {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ===== BARRA DE FILTRES ===== */
+  .toolbar {
+    padding-top: 1.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.4rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 380px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 0.58rem 0.9rem 0.58rem 2.3rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    stroke: var(--ink-faint);
+    pointer-events: none;
+  }
+
+  .filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.2rem;
+    align-items: center;
+  }
+
+  .pill-group {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--bg);
+    padding: 0.22rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+  }
+
+  .pill {
+    background: transparent;
+    border: none;
+    color: var(--ink-soft);
+    padding: 0.34rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .pill:hover { color: var(--ink); }
+
+  .pill.active {
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .select-tema {
+    appearance: none;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 0.48rem 2rem 0.48rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+                      linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+    background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .select-tema:focus { border-color: var(--accent); }
+
+  /* ===== ESTANTERIES ===== */
+  main {
+    max-width: 1280px;
+    margin: 2.2rem auto 5rem;
+    padding: 0 1.8rem;
+  }
+
+  .shelf-section {
+    margin-bottom: 3.4rem;
+  }
+
+  .shelf-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.8rem;
+    flex-wrap: wrap;
+  }
+
+  .shelf-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+  }
+
+  .shelf-title {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .shelf-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .shelf-count {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 2.2rem 1.7rem;
+  }
+
+  /* ===== PRESTATGERIA DE LLOMS ===== */
+  .spines-shelf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 6px;
+    padding: 1.4rem 1.2rem 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.025) 0%, rgba(0,0,0,0.065) 100%);
+    border-radius: 8px 8px 3px 3px;
+    border-bottom: 13px solid #7d5633;
+    box-shadow:
+      inset 0 6px 14px rgba(0,0,0,0.06),
+      0 8px 18px -6px var(--shelf-shadow);
+    position: relative;
+  }
+
+  [data-theme="dark"] .spines-shelf {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.22) 100%);
+    border-bottom-color: #4b331e;
+  }
+
+  .book-spine {
+    position: relative;
+    cursor: pointer;
+    border-radius: 4px 4px 1px 1px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 0.25rem 0.6rem;
+    user-select: none;
+    outline: none;
+    box-shadow:
+      inset 4px 0 7px rgba(255,255,255,0.16),
+      inset -5px 0 8px rgba(0,0,0,0.26),
+      2px 0 6px rgba(0,0,0,0.18);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+
+  .book-spine::before,
+  .book-spine::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 2px;
+    background: rgba(255, 244, 214, 0.42);
+    pointer-events: none;
+  }
+  .book-spine::before { top: 10px; }
+  .book-spine::after { bottom: 10px; }
+
+  .book-spine:hover,
+  .book-spine:focus-visible {
+    transform: translateY(-14px) rotate(-1.2deg);
+    z-index: 4;
+    box-shadow:
+      inset 4px 0 7px rgba(255,255,255,0.22),
+      inset -5px 0 8px rgba(0,0,0,0.28),
+      0 14px 22px rgba(0,0,0,0.32);
+  }
+
+  .spine-num {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    opacity: 0.82;
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+  }
+
+  .spine-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 0.84rem;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+    text-align: center;
+    max-height: 175px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    padding: 0.25rem 0;
+  }
+
+  .spine-bottom {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    min-height: 14px;
+    margin-bottom: 5px;
+    opacity: 0.9;
+  }
+
+  .spine-ribbon {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 14px;
+    background: #d97706;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    z-index: 5;
+  }
+
+  /* ===== LLIBRE / PORTADA ===== */
+  .book-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    group: true;
+    outline: none;
+  }
+
+  .book-cover-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4.25;
+    border-radius: 3px 10px 10px 3px;
+    overflow: hidden;
+    box-shadow:
+      -3px 4px 10px rgba(0, 0, 0, 0.14),
+      0 12px 24px -8px var(--shelf-shadow);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.05rem 1rem 0.95rem 1.2rem;
+    color: #fff;
+    user-select: none;
+  }
+
+  /* Llom del llibre */
+  .book-cover-wrap::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0.28) 0%,
+      rgba(255,255,255,0.16) 45%,
+      rgba(0,0,0,0.14) 75%,
+      transparent 100%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Textura subtil de paper */
+  .book-cover-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.16) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .book-card:hover .book-cover-wrap,
+  .book-card:focus-visible .book-cover-wrap {
+    transform: translateY(-7px) rotate(-0.6deg);
+    box-shadow:
+      -5px 10px 18px rgba(0, 0, 0, 0.2),
+      0 22px 34px -10px var(--shelf-shadow);
+  }
+
+  .cover-art {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.92;
+  }
+
+  .cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 1;
+    display: none;
+  }
+
+  .cover-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0;
+    background: linear-gradient(
+      to top,
+      rgba(10, 12, 16, 0.92) 0%,
+      rgba(10, 12, 16, 0.52) 38%,
+      rgba(10, 12, 16, 0.05) 68%,
+      rgba(10, 12, 16, 0.42) 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .book-cover-wrap.has-cover-img .cover-img { display: block; }
+  .book-cover-wrap.has-cover-img .cover-art { display: none; }
+  .book-cover-wrap.has-cover-img .cover-scrim { opacity: 1; }
+  .book-cover-wrap.has-cover-img .cover-middle {
+    margin: auto 0 0.35rem;
+    padding: 0;
+  }
+  .book-cover-wrap.has-cover-img .cover-title {
+    font-size: 1.08rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  }
+  .book-cover-wrap.has-cover-img .cover-top,
+  .book-cover-wrap.has-cover-img .cover-bottom {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    opacity: 0.95;
+  }
+
+  .cover-top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* Petita cinta diagonal vermella: llibre llegit */
+  .cover-corner-read {
+    position: absolute;
+    top: 10px;
+    right: -28px;
+    z-index: 6;
+    width: 92px;
+    background: #9e2424;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 2.5px 0;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  /* Punt de llibre daurat: següent a llegir */
+  .cover-bookmark {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    z-index: 6;
+    width: 19px;
+    height: 32px;
+    background: linear-gradient(180deg, #e0a83e 0%, #b87e1e 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 4px;
+    font-size: 0.62rem;
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .dot-bookmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.72rem;
+  }
+
+  .modal-bookmark-btn {
+    width: 205px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+
+  .modal-bookmark-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .modal-bookmark-btn.is-bookmarked {
+    background: color-mix(in srgb, var(--gold) 16%, var(--surface));
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover {
+    border-color: #9e2424;
+    color: #9e2424;
+  }
+
+  .cover-middle {
+    position: relative;
+    z-index: 4;
+    margin: auto 0;
+    padding: 0.5rem 0;
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.18;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.22);
+  }
+
+  .cover-series {
+    font-size: 0.68rem;
+    margin-top: 0.35rem;
+    opacity: 0.82;
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  .cover-bottom {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.66rem;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    padding-top: 0.45rem;
+  }
+
+  /* Peu sota el llibre */
+  .book-caption {
+    padding-top: 0.7rem;
+  }
+
+  .book-caption-title {
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 0.2rem;
+  }
+
+  .book-caption-meta {
+    font-size: 0.77rem;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .dot-tasca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--done);
+    font-weight: 600;
+    font-size: 0.72rem;
+  }
+
+  /* ===== MODAL / FITXA EDITORIAL ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .modal {
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    position: relative;
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    transform: translateY(10px) scale(0.98);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .modal-backdrop.open .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-left {
+    background: var(--bg);
+    padding: 2rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--rule);
+    gap: 1.1rem;
+  }
+
+  .modal-book {
+    width: 205px;
+    pointer-events: none;
+  }
+
+  .modal-done-btn {
+    width: 205px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+
+  .modal-done-btn:hover { border-color: var(--done); color: var(--done); }
+  .modal-done-btn.is-done {
+    background: var(--done-bg);
+    border-color: var(--done);
+    color: var(--done);
+  }
+
+  .modal-edit-btn {
+    width: 205px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    border: 1px dashed var(--rule-strong);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.81rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .modal-edit-btn:hover { border-color: var(--accent); color: var(--accent); border-style: solid; }
+
+  .edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .edit-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .edit-field label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+
+  .edit-field input,
+  .edit-field select,
+  .edit-field textarea {
+    width: 100%;
+    padding: 0.48rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    outline: none;
+  }
+  .edit-field input:focus,
+  .edit-field select:focus,
+  .edit-field textarea:focus {
+    border-color: var(--accent);
+  }
+  .edit-field textarea { resize: vertical; min-height: 70px; line-height: 1.45; }
+
+  .edit-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .edit-file-row {
+    display: grid;
+    grid-template-columns: 1.1fr 1.6fr 0.9fr auto;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .edit-file-row input,
+  .edit-file-row select {
+    padding: 0.38rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.78rem;
+  }
+
+  .btn-icon-del {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    border-radius: 6px;
+    padding: 0.32rem 0.52rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+  .btn-icon-del:hover { border-color: #9e2424; color: #9e2424; }
+
+  .btn-add-file {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px dashed var(--rule-strong);
+    color: var(--ink-soft);
+    padding: 0.32rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .btn-add-file:hover { border-color: var(--accent); color: var(--accent); }
+
+  .edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--rule);
+    align-items: center;
+  }
+
+  .btn-reset-item {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--ink-faint);
+    font-size: 0.78rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .btn-reset-item:hover { color: #9e2424; }
+
+  .modal-right {
+    padding: 2rem 2.2rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    z-index: 10;
+  }
+  .modal-close:hover { color: var(--ink); border-color: var(--ink); }
+
+  .modal-badges {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+  }
+
+  .m-badge {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.22rem 0.6rem;
+    border-radius: 5px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .m-badge.accent {
+    background: var(--accent-soft);
+    border-color: transparent;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 1.85rem;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    padding-right: 1.8rem;
+  }
+
+  .modal-series {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .modal-desc {
+    font-size: 0.96rem;
+    color: var(--ink);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .debate-box {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .debate-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .debate-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-tag {
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.62rem 1.1rem;
+    border-radius: 10px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+  .btn-tasca {
+    background: var(--done-bg);
+    color: var(--done);
+    border: 1px solid color-mix(in srgb, var(--done) 35%, transparent);
+  }
+  .btn-tasca:hover { border-color: var(--done); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .modal-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.1rem;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  .modal-nav button {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.2rem 0.4rem;
+  }
+  .modal-nav button:hover { color: var(--accent); }
+
+  .empty-state {
+    text-align: center;
+    padding: 4.5rem 1rem;
+    color: var(--ink-soft);
+  }
+  .empty-state h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  @media (max-width: 760px) {
+    .modal { grid-template-columns: 1fr; }
+    .modal-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 1.6rem 1rem; }
+    .modal-right { padding: 1.5rem; }
+    .books-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 1.5rem 1rem; }
+    .masthead { padding: 1.5rem 1rem 1.2rem; }
+    main { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-top">
+      <div>
+        <div class="kicker">Catàleg d'aula · 1r i 2n d'ESO</div>
+        <h1>Lectures per pensar</h1>
+        <p class="masthead-sub">Biblioteca de relats, teatre breu i guies de debat</p>
+      </div>
+      <div class="masthead-right">
+        <div class="counter-box" id="counterBox"></div>
+        <button class="reset-btn" id="resetBtn" title="Reiniciar marques per a un curs nou">Reiniciar curs</button>
+        <button class="theme-toggle" id="themeBtn">Mode nit</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Cerca títol, tema o pregunta de debat...">
+      </div>
+
+      <div class="filters-row">
+        <div class="pill-group" id="cursFilters">
+          <button class="pill active" data-val="all">Tots</button>
+          <button class="pill" data-val="2n ESO">2n ESO</button>
+          <button class="pill" data-val="1r ESO">1r ESO</button>
+        </div>
+
+        <div class="pill-group" id="formatFilters">
+          <button class="pill active" data-val="all">Tots</button>
+          <button class="pill" data-val="Conte">Contes</button>
+          <button class="pill" data-val="Teatre">Teatre</button>
+          <button class="pill" data-val="Llibre">Llibres</button>
+          <button class="pill" data-val="Tutoria">Tutoria</button>
+        </div>
+
+        <select class="select-tema" id="temaSelect" aria-label="Filtrar per tema">
+          <option value="all">Totes les temàtiques</option>
+          <option value="Pensament crític">Pensament crític</option>
+          <option value="Tolerància i societat">Tolerància i societat</option>
+          <option value="Empatia i convivència">Empatia i convivència</option>
+          <option value="Món digital">Món digital</option>
+          <option value="Fantasia i mites">Fantasia i mites</option>
+        </select>
+
+        <div class="pill-group" id="viewFilters" title="Canviar vista d'estanteria">
+          <button class="pill active" data-val="grid">Portades</button>
+          <button class="pill" data-val="spines">Lloms</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="shelvesContainer"></main>
+
+<!-- MODAL FITXA EDITORIAL -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" id="modalClose" title="Tancar (Esc)">&times;</button>
+    <div class="modal-left">
+      <div class="modal-book" id="modalCoverSlot"></div>
+      <button class="modal-bookmark-btn" id="modalBookmarkBtn"></button>
+      <button class="modal-done-btn" id="modalDoneBtn"></button>
+      <button class="modal-edit-btn" id="modalEditBtn">✏️ Editar fitxa</button>
+    </div>
+    <div class="modal-right">
+      <div id="modalViewPane" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-series" id="modalSeries"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="debate-box">
+            <div class="debate-label">Pregunta clau per a l'aula</div>
+            <div class="debate-text" id="modalDebate"></div>
+          </div>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+        <div>
+          <div class="modal-actions" id="modalActions"></div>
+          <div class="modal-nav">
+            <button id="prevBtn">&larr; Anterior</button>
+            <span id="modalIndexLabel"></span>
+            <button id="nextBtn">Següent &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="edit-form" id="modalEditPane" style="display:none;">
+        <div class="edit-row">
+          <div class="edit-field">
+            <label for="edTitle">Títol</label>
+            <input type="text" id="edTitle" required>
+          </div>
+          <div class="edit-field">
+            <label for="edAuthor">Autor/a</label>
+            <input type="text" id="edAuthor" placeholder="(opcional)">
+          </div>
+        </div>
+        <div class="edit-row">
+          <div class="edit-field">
+            <label for="edCurs">Curs</label>
+            <select id="edCurs">
+              <option value="2n ESO">2n ESO</option>
+              <option value="1r ESO">1r ESO</option>
+            </select>
+          </div>
+          <div class="edit-field">
+            <label for="edFormat">Format</label>
+            <select id="edFormat">
+              <option value="Conte">Conte</option>
+              <option value="Teatre">Teatre</option>
+              <option value="Llibre">Llibre</option>
+              <option value="Tutoria">Tutoria</option>
+            </select>
+          </div>
+        </div>
+        <div class="edit-row">
+          <div class="edit-field">
+            <label for="edSeries">Sèrie / Subtítol</label>
+            <input type="text" id="edSeries">
+          </div>
+          <div class="edit-field">
+            <label for="edInfo">Extensió i idioma</label>
+            <input type="text" id="edInfo">
+          </div>
+        </div>
+        <div class="edit-field">
+          <label for="edDesc">Sinopsi / Descripció</label>
+          <textarea id="edDesc" rows="3"></textarea>
+        </div>
+        <div class="edit-field">
+          <label for="edDebate">Pregunta clau per a l'aula</label>
+          <textarea id="edDebate" rows="2"></textarea>
+        </div>
+        <div class="edit-field">
+          <label for="edThemes">Temàtiques (separades per comes)</label>
+          <input type="text" id="edThemes" placeholder="Pensament crític, Món digital...">
+        </div>
+        <div class="edit-field">
+          <label>Arxius i enllaços</label>
+          <div class="edit-files-list" id="edFilesList"></div>
+          <button type="button" class="btn-add-file" id="edAddFileBtn">+ Afegir arxiu</button>
+        </div>
+        <div class="edit-actions">
+          <button type="submit" class="btn btn-primary">Desar canvis</button>
+          <button type="button" class="btn btn-secondary" id="edCancelBtn">Cancel·lar</button>
+          <button type="button" class="btn-reset-item" id="edResetItemBtn">Restaurar original</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+// Motius SVG minimalistes per a cada portada
+function getCoverSvg(motif, accent) {
+  const c = accent || "rgba(255,255,255,0.22)";
+  const svgs = {
+    clones: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <circle cx="100" cy="115" r="56" fill="none" stroke="${c}" stroke-width="1.5"/>
+      <circle cx="100" cy="115" r="38" fill="none" stroke="${c}" stroke-width="1.5"/>
+      <circle cx="100" cy="115" r="20" fill="${c}"/>
+      <circle cx="65" cy="115" r="14" fill="none" stroke="${c}" stroke-width="1.2"/>
+      <circle cx="135" cy="115" r="14" fill="none" stroke="${c}" stroke-width="1.2"/>
+      <line x1="20" y1="220" x2="180" y2="220" stroke="${c}" stroke-width="1"/>
+    </svg>`,
+    fence: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <circle cx="148" cy="58" r="22" fill="${c}"/>
+      <line x1="0" y1="180" x2="200" y2="180" stroke="${c}" stroke-width="2"/>
+      <line x1="0" y1="212" x2="200" y2="212" stroke="${c}" stroke-width="2"/>
+      <line x1="40" y1="150" x2="40" y2="250" stroke="${c}" stroke-width="3"/>
+      <line x1="95" y1="150" x2="95" y2="225" stroke="${c}" stroke-width="3"/>
+      <line x1="150" y1="150" x2="150" y2="250" stroke="${c}" stroke-width="3"/>
+      <path d="M72 248 Q95 222 118 248" fill="rgba(0,0,0,0.28)"/>
+    </svg>`,
+    door: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <rect x="52" y="46" width="96" height="175" fill="none" stroke="${c}" stroke-width="2"/>
+      <polygon points="52,221 148,221 178,265 22,265" fill="${c}"/>
+      <circle cx="132" cy="136" r="4" fill="${c}"/>
+    </svg>`,
+    fire: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <path d="M100 58 C130 102 142 135 126 168 C116 188 84 188 74 168 C58 135 70 102 100 58 Z" fill="${c}"/>
+      <path d="M100 102 C114 124 118 142 110 158 C105 168 95 168 90 158 C82 142 86 124 100 102 Z" fill="rgba(255,255,255,0.22)"/>
+      <circle cx="42" cy="65" r="2.5" fill="${c}"/><circle cx="162" cy="84" r="2" fill="${c}"/><circle cx="155" cy="195" r="2.5" fill="${c}"/>
+    </svg>`,
+    ivy: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <path d="M25 270 Q65 200 100 160 T170 40" fill="none" stroke="${c}" stroke-width="2.5"/>
+      <ellipse cx="64" cy="200" rx="14" ry="8" transform="rotate(-35 64 200)" fill="${c}"/>
+      <ellipse cx="118" cy="150" rx="16" ry="9" transform="rotate(28 118 150)" fill="${c}"/>
+      <ellipse cx="96" cy="108" rx="14" ry="8" transform="rotate(-40 96 108)" fill="${c}"/>
+      <ellipse cx="145" cy="82" rx="15" ry="8" transform="rotate(22 145 82)" fill="${c}"/>
+    </svg>`,
+    boxes: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <rect x="28" y="95" width="60" height="60" rx="6" fill="none" stroke="${c}" stroke-width="2"/>
+      <circle cx="58" cy="125" r="14" fill="${c}"/>
+      <rect x="112" y="95" width="60" height="60" rx="6" fill="none" stroke="${c}" stroke-width="2"/>
+      <circle cx="142" cy="125" r="14" fill="${c}"/>
+      <line x1="100" y1="45" x2="100" y2="235" stroke="${c}" stroke-width="1" stroke-dasharray="4 4"/>
+    </svg>`,
+    abyss: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <circle cx="100" cy="128" r="70" fill="none" stroke="${c}" stroke-width="1.2"/>
+      <circle cx="100" cy="128" r="50" fill="none" stroke="${c}" stroke-width="1.6"/>
+      <circle cx="100" cy="128" r="30" fill="none" stroke="${c}" stroke-width="2"/>
+      <circle cx="100" cy="128" r="10" fill="${c}"/>
+      <line x1="20" y1="128" x2="180" y2="128" stroke="${c}" stroke-width="0.8"/>
+    </svg>`,
+    whale: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <path d="M18 145 Q100 110 182 145" fill="none" stroke="${c}" stroke-width="2"/>
+      <path d="M32 168 Q100 218 168 168" fill="${c}"/>
+      <rect x="65" y="102" width="14" height="32" fill="${c}"/>
+      <rect x="86" y="88" width="18" height="46" fill="${c}"/>
+      <rect x="112" y="108" width="14" height="26" fill="${c}"/>
+    </svg>`,
+    wolf: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <circle cx="100" cy="88" r="34" fill="${c}"/>
+      <polygon points="10,240 65,165 115,240" fill="${c}"/>
+      <polygon points="85,240 140,152 195,240" fill="${c}"/>
+    </svg>`,
+    dragon: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <path d="M35 190 Q100 60 165 190" fill="none" stroke="${c}" stroke-width="2.5"/>
+      <polygon points="100,72 118,125 100,112 82,125" fill="${c}"/>
+      <circle cx="100" cy="165" r="22" fill="${c}"/>
+    </svg>`,
+    scifi: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <circle cx="100" cy="120" r="52" fill="none" stroke="${c}" stroke-width="1.5"/>
+      <ellipse cx="100" cy="120" rx="82" ry="22" transform="rotate(-20 100 120)" fill="none" stroke="${c}" stroke-width="1.5"/>
+      <circle cx="152" cy="98" r="6" fill="${c}"/>
+    </svg>`,
+    chat: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <rect x="36" y="75" width="96" height="44" rx="14" fill="${c}"/>
+      <rect x="68" y="138" width="96" height="44" rx="14" fill="none" stroke="${c}" stroke-width="2"/>
+    </svg>`,
+    book: `<svg class="cover-art" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+      <path d="M40 90 Q70 78 100 94 Q130 78 160 90 L160 190 Q130 178 100 194 Q70 178 40 190 Z" fill="none" stroke="${c}" stroke-width="2"/>
+      <line x1="100" y1="94" x2="100" y2="194" stroke="${c}" stroke-width="2"/>
+    </svg>`
+  };
+  return svgs[motif] || svgs.book;
+}
+
+const ITEMS = [
+  // ===================== 2n d'ESO =====================
+  {
+    id: "cort-iguals",
+    num: "01",
+    title: "La cort dels iguals",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Conte",
+    series: "Fantasia al·legòrica",
+    info: "3–4 pàgines · Català",
+    color: "linear-gradient(155deg, #273b54 0%, #162333 100%)",
+    motif: "clones",
+    desc: "A Vallclara, cada vegada que algú es nega a escoltar una crítica, de la seva ombra en neix un doble de fum i vidre que l'aplaudeix i esbronca els altres. Quan arriba una riuada real, ningú no es pot acostar al pont perquè tothom viu atrapat dins la seva pròpia cort.",
+    debate: "Quina diferència hi ha entre un amic que sempre et dona la raó i un amic que s'atreveix a dir-te quan t'equivoques?",
+    themes: ["Pensament crític", "Món digital", "Tolerància i societat"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/La%20cort%20dels%20iguals.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20La%20cort%20dels%20iguals.pdf", type: "tasca" },
+      { label: "Conte (Word)", href: "./Word/La%20cort%20dels%20iguals.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20La%20cort%20dels%20iguals.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "preu-silenci",
+    num: "02",
+    title: "El preu del silenci",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Conte",
+    series: "El Vell Guardià · Part III",
+    info: "3–4 pàgines · Català",
+    color: "linear-gradient(155deg, #3c4a3e 0%, #1e2620 100%)",
+    motif: "fence",
+    desc: "En Nilo descobreix que el seu germà Roc s'escapa per sota la tanca i decideix tapar el forat per lleialtat. Però la impunitat fa que en Roc perdi la por, intimidi el xaiet petit i acabi obrint la porta a la tragèdia.",
+    debate: "On acaba la lleialtat a un amic i comença la complicitat quan algú està fent mal a tercers?",
+    themes: ["Empatia i convivència", "Pensament crític"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/3%20-%20El%20preu%20del%20silenci.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20El%20preu%20del%20silenci.pdf", type: "tasca" },
+      { label: "Conte (Word)", href: "./Word/3%20-%20El%20preu%20del%20silenci.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20El%20preu%20del%20silenci.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "altre-costat-porta",
+    num: "03",
+    title: "L'altre costat de la porta",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Teatre",
+    series: "Teatre breu · 4 personatges + narrador",
+    info: "3–4 pàgines · Català",
+    color: "linear-gradient(155deg, #3b2a4a 0%, #1d1426 100%)",
+    motif: "door",
+    desc: "Els monstres de sota el llit, de l'armari i del sostre es queixen perquè en Mateu no s'espanta amb els seus sorolls... fins que senten els crits dels adults al passadís i descobreixen qui són els monstres reals de la casa.",
+    debate: "Per què de vegades qui sembla «de pedra» o fred al nostre entorn només està intentant protegir-se?",
+    themes: ["Empatia i convivència", "Fantasia i mites"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/L%27altre%20costat%20de%20la%20porta.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20L%27altre%20costat%20de%20la%20porta.pdf", type: "tasca" },
+      { label: "Obra (Word)", href: "./Word/L%27altre%20costat%20de%20la%20porta.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20L%27altre%20costat%20de%20la%20porta.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "taverna-foc-obert",
+    num: "04",
+    title: "La taverna del foc obert",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Conte",
+    series: "Paradoxa de la tolerància · I",
+    info: "3–4 pàgines · Català",
+    color: "linear-gradient(155deg, #8c371e 0%, #4d1b0d 100%)",
+    motif: "fire",
+    desc: "En Bernat manté oberta la seva posada sota un jurament sagrat: tothom hi té cadira i foc. Quan entren tres homes agressius que expulsen els clients pacífics, la seva negativa a posar límits acaba deixant-lo a ell mateix fora a la neu.",
+    debate: "Posar límits a algú que intimida i expulsa els altres és ser intolerant, o és l'única manera de protegir la convivència?",
+    themes: ["Tolerància i societat", "Pensament crític"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/La%20taverna%20del%20foc%20obert.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20La%20taverna%20del%20foc%20obert.pdf", type: "tasca" },
+      { label: "Conte (Word)", href: "./Word/La%20taverna%20del%20foc%20obert.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20La%20taverna%20del%20foc%20obert.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "heura-blanca",
+    num: "05",
+    title: "L'heura blanca",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Conte",
+    series: "Paradoxa de la tolerància · II",
+    info: "2–3 pàgines · Català",
+    color: "linear-gradient(155deg, #2d5a4c 0%, #173028 100%)",
+    motif: "ivy",
+    desc: "Un jardiner jura no arrencar mai cap planta viva. Quan arriba un brot d'heura blanca preciós i aromàtic, ignora els avisos del roure vell fins que tot el jardí queda ofegat sota un mantell perfecte, ordenat i mort.",
+    debate: "Quines coses entren a la nostra vida o societat semblant boniques i inofensives, però acaben ofegant la diversitat?",
+    themes: ["Tolerància i societat", "Pensament crític", "Fantasia i mites"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/L%27heura%20blanca.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20L%27heura%20blanca.pdf", type: "tasca" },
+      { label: "Conte (Word)", href: "./Word/L%27heura%20blanca.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20L%27heura%20blanca.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "dues-capses",
+    num: "06",
+    title: "Les dues capses",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Teatre",
+    series: "Teatre breu · 2 escenes · 3 personatges",
+    info: "4–5 pàgines · Català",
+    color: "linear-gradient(155deg, #525760 0%, #26292e 100%)",
+    motif: "boxes",
+    desc: "En un búnquer subterrani, dues líders estan disposades a començar la guerra total «per un món millor». Un soldat vell posa dues capses antigues amb botons vermells damunt la taula per enfrontar-les al veritable preu de la crueltat.",
+    debate: "«Pensar és només una paraula elegant per dir canviar d'opinió». Per què costa tant aturar un conflicte un cop ha començat?",
+    themes: ["Tolerància i societat", "Pensament crític"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Les%20dues%20capses.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20Les%20dues%20capses.pdf", type: "tasca" },
+      { label: "Obra (Word)", href: "./Word/Les%20dues%20capses.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20Les%20dues%20capses.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "fossa-negra",
+    num: "07",
+    title: "La fossa negra",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Teatre",
+    series: "Teatre psicològic · 5 escenes + Epíleg · 7 personatges",
+    info: "8–10 pàgines · Català",
+    color: "linear-gradient(155deg, #16324f 0%, #091624 100%)",
+    motif: "abyss",
+    desc: "La càpsula submarina Nereida IV queda avariada a 4.100 metres de profunditat. Quan alguna cosa pica al casc i comença a repetir paraules a l'uníson, un grup de gent educada perd el cap i busca un boc expiatori.",
+    debate: "Com pot la por col·lectiva transformar persones educades en una massa cruel, i per què sovint ningú no recorda el nom de qui ens ajuda?",
+    themes: ["Pensament crític", "Empatia i convivència", "Tolerància i societat"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/La%20fossa%20negra.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20La%20fossa%20negra.pdf", type: "tasca" },
+      { label: "Obra (Word)", href: "./Word/La%20fossa%20negra.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20La%20fossa%20negra.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "sota-fonaments",
+    num: "08",
+    title: "Sota els fonaments",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Conte",
+    series: "Conte per capítols · 5 capítols",
+    info: "11–12 pàgines · Català",
+    color: "linear-gradient(155deg, #1e5768 0%, #0d2b36 100%)",
+    motif: "whale",
+    desc: "Claramar flota càlida i perfecta sobre un mar glaçat. En fer catorze anys, l'Ona baixa a la Cambra dels Fonaments, descobreix la veritat sobre la bèstia que sosté la ciutat i queda suspesa davant els botons d'OBLIDAR i PROTESTAR.",
+    debate: "Quins «botons d'oblidar» premem cada dia per continuar gaudint de la nostra comoditat sense mirar què la sosté?",
+    themes: ["Pensament crític", "Tolerància i societat", "Fantasia i mites"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Sota%20els%20fonaments.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20Sota%20els%20fonaments.pdf", type: "tasca" },
+      { label: "Conte (Word)", href: "./Word/Sota%20els%20fonaments.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20Sota%20els%20fonaments.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "tras-el-cristal-verde",
+    num: "09",
+    title: "Tras el cristal verde",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Llibre",
+    series: "Novel·la curta · 10 capítols · Edició A5",
+    info: "190 pàgines · Castellà",
+    color: "linear-gradient(155deg, #16402b 0%, #091a12 100%)",
+    motif: "forest",
+    desc: "Reinterpretació fosca i realista d'El Mago de Oz. La Dorothy, de tretze anys, i el seu gos Milo són arrossegats des de Peñaseca fins a un món dur i trencat on les ulleres verdes de la ciutat amaguen la realitat, i on un espantaocells sarcàstic, un autòmat d'arena i un lleó turmentat descobreixen que allò que busquen ja ho duien dins.",
+    debate: "Quines «ulleres verdes» —les pantalles, la pressió del grup o la por de desentonar— ens impedeixen veure les persones i el món tal com són?",
+    themes: ["Pensament crític", "Tolerància i societat", "Empatia i convivència", "Fantasia i mites"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Tras%20el%20cristal%20verde.pdf", type: "primary" },
+      { label: "Llibre (Word)", href: "./Projectes%20llibres/Proyecto%20Oz.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "bracalet-blau",
+    num: "10",
+    title: "El braçalet blau",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Conte",
+    series: "Relat realista · 1r cicle d'ESO",
+    info: "5 pàgines · Català",
+    color: "linear-gradient(155deg, #1f4e79 0%, #0f273d 100%)",
+    motif: "fence",
+    desc: "Fart dels abusos al pati de l'institut, l'Àlex accepta un braçalet blau de la nova Comissió de Cura i Ordre impulsada per en Dídac, un coordinador sempre amable. Mentre les normes tanquen el pati en una gàbia silenciosa, ell i els seus companys s'empenyen en càstigs cada vegada més durs... fins que admetre l'error es torna impossible.",
+    debate: "Per què ens costa tant qüestionar una norma o un líder injust quan ja hem fet mal a algú altre en nom seu?",
+    themes: ["Pensament crític", "Empatia i convivència", "Tolerància i societat"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/El%20bra%C3%A7alet%20blau.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20-%20El%20bra%C3%A7alet%20blau.pdf", type: "tasca" },
+      { label: "Conte (Word)", href: "./Word/El%20bra%C3%A7alet%20blau.docx", type: "secondary" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20-%20El%20bra%C3%A7alet%20blau.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "ciutat-17",
+    num: "11",
+    title: "Ciutat 17",
+    author: "Xavier Alsina Claramunt",
+    curs: "2n ESO",
+    format: "Llibre",
+    series: "Novel·la curta · 5 capítols · Proto-ciberpunk",
+    info: "22 pàgines · Català",
+    color: "linear-gradient(155deg, #1b2838 0%, #0d141d 100%)",
+    motif: "fence",
+    desc: "En una megaciutat ofegada per la impunitat i el soroll de les pantalles, en Ferran entra als Comitès Ciutadans de Verificació impulsats per en Raimon Valls i la IA Òptima. Cada signatura el lliga a l'anterior: quan descobreix l'alta traïció d'en Valls amb el Consorci Aegis, ja ha anat massa lluny per admetre la veritat.",
+    debate: "Fins a quin punt som capaços de defensar la nostra pròpia opressió quan necessitem creure que el tirà té raó per poder conviure amb el que hem fet en nom seu?",
+    themes: ["Pensament crític", "Tolerància i societat", "Món digital"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Ciutat%2017.pdf", type: "primary" },
+      { label: "Llibre (Word)", href: "./Projectes%20llibres/Ciutat%2017/Ciutat%2017.docx", type: "secondary" }
+    ]
+  },
+
+  // ===================== 1r d'ESO =====================
+  {
+    id: "vell-guardia",
+    num: "09",
+    title: "El Vell Guardià",
+    author: "Xavier Alsina Claramunt",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "El Vell Guardià · Part I",
+    info: "2 pàgines · Català",
+    color: "linear-gradient(155deg, #4b5563 0%, #1f2937 100%)",
+    motif: "wolf",
+    desc: "El Gran Jack, el vell gos pastor, s'enfronta als llops a la frontera del bosc no des de l'odi, sinó des del deure, la fermesa i la comprensió de la gana.",
+    debate: "Es pot protegir allò que estimes amb fermesa sense necessitat d'odiar ni convertir l'altre en un monstre?",
+    themes: ["Empatia i convivència", "Fantasia i mites"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/1%20-%20El%20Vell%20Guardia%CC%80.pdf", type: "primary" }
+    ]
+  },
+  {
+    id: "reflex-neu",
+    num: "10",
+    title: "El Reflex en la Neu",
+    author: "Xavier Alsina Claramunt",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "El Vell Guardià · Part II",
+    info: "2 pàgines · Català",
+    color: "linear-gradient(155deg, #4a6b82 0%, #243947 100%)",
+    motif: "wolf",
+    desc: "Quan un llop mor de fred, les ovelles se n'alegren amb crueltat. El Gran Jack els recorda que el seu protector i el seu malson comparteixen la mateixa sang.",
+    debate: "És fàcil jutjar qui lluita per sobreviure quan tu tens el menjar i el refugi assegurats?",
+    themes: ["Empatia i convivència", "Pensament crític"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/2%20-%20El%20Reflex%20de%20la%20Neu.pdf", type: "primary" }
+    ]
+  },
+  {
+    id: "fidel-final",
+    num: "11",
+    title: "Fidel fins al final",
+    author: "Xavier Alsina Claramunt",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "Canvi de perspectiva",
+    info: "2–3 pàgines · Català",
+    color: "linear-gradient(155deg, #8a643b 0%, #4d351c 100%)",
+    motif: "book",
+    desc: "La vida, el pas del temps i la lleialtat vistos des dels ulls d'un gos vell que observa envellir el seu humà al llarg de les generacions.",
+    debate: "Com canvia la nostra manera d'estimar i valorar el temps quan mirem el món des d'una altra perspectiva?",
+    themes: ["Empatia i convivència"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Fidel%20fins%20al%20final.pdf", type: "primary" },
+      { label: "Word", href: "./Word/Fidel%20fins%20al%20final.docx", type: "secondary" },
+      { label: "Versió Professor (PDF)", href: "./PDF/Fidel%20fins%20al%20final%20%28Versio%CC%81%20Professor%29.pdf", type: "tasca" }
+    ]
+  },
+  {
+    id: "croniques-sanguinari",
+    num: "12",
+    title: "Cròniques del Sanguinari",
+    author: "Xavier Alsina Claramunt",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "Horror còsmic · Perspectiva",
+    info: "14 pàgines · Català",
+    color: "linear-gradient(155deg, #6e1d26 0%, #300a0e 100%)",
+    motif: "abyss",
+    desc: "Un exercici d'imaginació i perspectiva: la lluita per la supervivència d'un mosquit narrada com un relat d'horror còsmic davant d'entitats gegants.",
+    debate: "Com es transforma allò quotidià quan ens obliguem a mirar-lo des dels ulls d'una criatura minúscula?",
+    themes: ["Fantasia i mites", "Pensament crític", "Empatia i convivència"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Cro%CC%80nqiues%20del%20Sanguinari.pdf", type: "primary" }
+    ]
+  },
+  {
+    id: "fosca-sant-jordi",
+    num: "13",
+    title: "La fosca llegenda de Sant Jordi",
+    author: "Xavier Alsina Claramunt",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "Relectura de mites",
+    info: "10 pàgines · Català",
+    color: "linear-gradient(155deg, #4a2026 0%, #1c0b0e 100%)",
+    motif: "dragon",
+    desc: "Una reinterpretació fosca i madura de la llegenda de Sant Jordi centrada en l'Arlet, la traïció del rei, la por i la supervivència.",
+    debate: "Qui escriu les llegendes i què queda amagat darrere les històries oficials d'herois i princeses?",
+    themes: ["Fantasia i mites", "Empatia i convivència"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/La%20fosca%20llegenda%20de%20Sant%20Jordi.pdf", type: "primary" },
+      { label: "Word", href: "./Word/La%20fosca%20llegenda%20de%20Sant%20Jordi.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "jordina-cor-foc",
+    num: "14",
+    title: "Jordina i el cor de foc",
+    author: "Xavier Alsina Claramunt",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "Relectura de mites",
+    info: "9 pàgines · Català",
+    color: "linear-gradient(155deg, #b5452b 0%, #6b2212 100%)",
+    motif: "fire",
+    desc: "La història de la Jordina i el petit drac Purna que guarda a dins: una metàfora tendra sobre gestionar les emocions intenses i la por.",
+    debate: "Què passa quan intentem amagar les nostres emocions més intenses en lloc d'aprendre a conviure-hi?",
+    themes: ["Fantasia i mites", "Empatia i convivència"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Jordina%20i%20el%20cor%20de%20foc.pdf", type: "primary" },
+      { label: "Word", href: "./Word/Jordian%20i%20el%20cor%20de%20foc.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "como-se-divertian",
+    num: "15",
+    title: "¡Cómo se divertían!",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "Isaac Asimov · Ciència-ficció",
+    info: "3 pàgines · Castellà + Tasca",
+    color: "linear-gradient(155deg, #2b5075 0%, #14273b 100%)",
+    motif: "scifi",
+    desc: "L'any 2157, la Margie descobreix un llibre antic en paper i s'imagina com eren les escoles on els nens anaven junts i tenien un mestre humà.",
+    debate: "Quines coses de l'escola humana no haurien de ser substituïdes mai per una pantalla o una IA?",
+    themes: ["Món digital", "Pensament crític"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Co%CC%81mo%20se%20diverti%CC%81an.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20Lectura%20%28Como%20se%20divertian%29.pdf", type: "tasca" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20Lectura%20%28Como%20se%20divertian%29.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "sensacion-poder",
+    num: "16",
+    title: "La sensación de poder",
+    curs: "1r ESO",
+    format: "Conte",
+    series: "Isaac Asimov · Ciència-ficció",
+    info: "10 pàgines · Castellà + Tasca",
+    color: "linear-gradient(155deg, #324a5e 0%, #16232e 100%)",
+    motif: "scifi",
+    desc: "En un futur on la humanitat ha oblidat com calcular a mà perquè tot ho fan els ordinadors, un home redescobreix la multiplicació... i els militars hi veuen una arma.",
+    debate: "Perdre habilitats intel·lectuals a canvi de comoditat tecnològica ens fa més lliures o més dependents?",
+    themes: ["Món digital", "Pensament crític"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/La%20Sensacion%20de%20Poder.pdf", type: "primary" },
+      { label: "Guia / Tasca (PDF)", href: "./PDF/Tasca%20Sensacion%20de%20Poder.pdf", type: "tasca" },
+      { label: "Guia (Word)", href: "./Word/Tasca%20Sensacion%20de%20Poder.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "contes-curts",
+    num: "17",
+    title: "Recull de contes curts",
+    curs: "1r ESO",
+    format: "Tutoria",
+    series: "Fàbules de superació",
+    info: "6 pàgines · Català",
+    color: "linear-gradient(155deg, #6b5b45 0%, #3b3123 100%)",
+    motif: "book",
+    desc: "Inclou «La roca al camí», «El falcó i la branca» i «L'elefant i l'estaca» (Jorge Bucay) amb activitats per treballar obstacles, zona de confort i creences limitants.",
+    debate: "Quines «estaques» o «branques» còmodes ens impedeixen provar coses noves al nostre dia a dia?",
+    themes: ["Pensament crític", "Empatia i convivència"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Lectures%20per%20pensar%20-%20Contes%20curts.pdf", type: "primary" },
+      { label: "Word", href: "./Word/Lectures%20per%20pensar%20-%20Contes%20curts.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "25n-sergi-nerea",
+    num: "18",
+    title: "25N: En Sergi i la Nerea",
+    curs: "1r ESO",
+    format: "Tutoria",
+    series: "Tutoria · Relacions sanes",
+    info: "4–5 pàgines · Català",
+    color: "linear-gradient(155deg, #6d3b63 0%, #381a32 100%)",
+    motif: "chat",
+    desc: "Converses de WhatsApp i situacions quotidianes per detectar el control, l'aïllament i els senyals d'alarma en relacions de parella adolescents.",
+    debate: "Com distingir l'afecte real de les actituds de control disfressades de gelosia o protecció?",
+    themes: ["Empatia i convivència", "Món digital"],
+    files: [
+      { label: "1r Cicle (PDF)", href: "./PDF/Lectures%20per%20pensar%20-%2025N%20-%201rCicle.pdf", type: "primary" },
+      { label: "2n Cicle (PDF)", href: "./PDF/Lectures%20per%20pensar%20-%2025N%20-%202nCicle.pdf", type: "secondary" }
+    ]
+  },
+  {
+    id: "doble-check",
+    num: "19",
+    title: "Doble Check",
+    curs: "1r ESO",
+    format: "Tutoria",
+    series: "Tutoria · Control digital",
+    info: "3 pàgines · Català",
+    color: "linear-gradient(155deg, #2d5e66 0%, #153036 100%)",
+    motif: "chat",
+    desc: "Activitats pre i post-visionat sobre la disponibilitat constant, la interpretació de missatges i el control a través de les aplicacions de missatgeria.",
+    debate: "Han canviat les aplicacions de missatgeria les nostres expectatives sobre el temps i la llibertat dels altres?",
+    themes: ["Món digital", "Empatia i convivència"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Doble%20Check%20%28control%29.pdf", type: "primary" },
+      { label: "Word", href: "./Word/Doble%20Check%20%28control%29.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "grooming",
+    num: "20",
+    title: "La trampa del Grooming",
+    curs: "1r ESO",
+    format: "Tutoria",
+    series: "Tutoria · Seguretat digital",
+    info: "2 pàgines · Català",
+    color: "linear-gradient(155deg, #4b4259 0%, #241f2e 100%)",
+    motif: "chat",
+    desc: "Text divulgatiu i clar per entendre com actuen els perfils falsos en jocs en línia i xarxes socials, i com detectar la manipulació pas a pas.",
+    debate: "Per què és tan fàcil abaixar la guàrdia darrere d'una pantalla i quins senyals ens han de fer saltar l'alarma?",
+    themes: ["Món digital"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/Grooming%20text.pdf", type: "primary" },
+      { label: "Word", href: "./Word/Grooming%20text.docx", type: "secondary" }
+    ]
+  },
+  {
+    id: "insulto-ataque",
+    num: "21",
+    title: "Insulte, pero primero consulte",
+    curs: "1r ESO",
+    format: "Tutoria",
+    series: "Article de reflexió",
+    info: "2 pàgines · Castellà",
+    color: "linear-gradient(155deg, #75533e 0%, #3d291d 100%)",
+    motif: "book",
+    desc: "Reflexió sobre la diferència entre la fama (el que els altres creuen de tu) i l'honor (el que tu saps de tu mateix), el respecte i el pes dels insults.",
+    debate: "Quina diferència hi ha entre la imatge que els altres tenen de tu i allò que tu saps de tu mateix?",
+    themes: ["Empatia i convivència", "Pensament crític"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/El%20insulto%20es%20un%20ataque.pdf", type: "primary" }
+    ]
+  },
+  {
+    id: "contes-sant-jordi-1d",
+    num: "22",
+    title: "Contes de Sant Jordi (1D)",
+    curs: "1r ESO",
+    format: "Tutoria",
+    series: "Recull d'aula",
+    info: "46 pàgines · Català",
+    color: "linear-gradient(155deg, #94343b 0%, #4f171c 100%)",
+    motif: "dragon",
+    desc: "Recull complet dels contes de Sant Jordi creats pel grup de 1r D.",
+    debate: "Com reinterpreta cadascú una mateixa tradició quan se li dona llibertat creativa?",
+    themes: ["Fantasia i mites"],
+    files: [
+      { label: "Obrir PDF", href: "./PDF/CONTES%20SANT%20JORDI%201D.pdf", type: "primary" },
+      { label: "Word", href: "./Word/CONTES%20SANT%20JORDI%201D.docx", type: "secondary" }
+    ]
+  }
+];
+
+let state = {
+  curs: "all",
+  format: "all",
+  tema: "all",
+  query: "",
+  view: localStorage.getItem("lpp_view") || "grid",
+  done: JSON.parse(localStorage.getItem("lpp_done_items") || "{}"),
+  bookmarks: JSON.parse(localStorage.getItem("lpp_bookmarks") || "{}"),
+  edits: JSON.parse(localStorage.getItem("lpp_item_edits") || "{}"),
+  filteredList: [],
+  activeModalIdx: -1,
+  isEditing: false
+};
+
+const BASE_ITEMS = ITEMS.map(it => JSON.parse(JSON.stringify(it)));
+
+const R2_BASE = "https://pub-03e95e6ef62b44b9acd8ca425b778fa8.r2.dev/";
+const IS_PUBLIC_WEB = location.protocol !== "file:" && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+
+if (IS_PUBLIC_WEB) {
+  const tutBtn = document.querySelector('#formatFilters .pill[data-val="Tutoria"]');
+  if (tutBtn) tutBtn.style.display = "none";
+  const resetBtnEl = document.getElementById("resetBtn");
+  if (resetBtnEl) resetBtnEl.style.display = "none";
+  const editBtnEl = document.getElementById("modalEditBtn");
+  if (editBtnEl) editBtnEl.style.display = "none";
+}
+
+function getMergedItems() {
+  let items = BASE_ITEMS.map(base => {
+    const patch = state.edits[base.id];
+    const merged = patch ? { ...base, ...patch } : { ...base };
+    if (IS_PUBLIC_WEB) {
+      merged.files = merged.files
+        .filter(f => f.type === "primary")
+        .map(f => ({
+          ...f,
+          href: f.href.replace(/^\.\/PDF\//, R2_BASE)
+        }));
+    }
+    return merged;
+  });
+  if (IS_PUBLIC_WEB) {
+    items = items.filter(it => it.id === "contes-curts" || (it.format !== "Tutoria" && it.author === "Xavier Alsina Claramunt"));
+  }
+  return items;
+}
+
+function syncTemaOptions() {
+  const select = document.getElementById("temaSelect");
+  const current = select.value;
+  const allThemes = new Set([
+    "Pensament crític",
+    "Tolerància i societat",
+    "Empatia i convivència",
+    "Món digital",
+    "Fantasia i mites"
+  ]);
+  getMergedItems().forEach(it => it.themes.forEach(t => allThemes.add(t)));
+  select.innerHTML = `<option value="all">Totes les temàtiques</option>` +
+    Array.from(allThemes).map(t => `<option value="${t}">${t}</option>`).join("");
+  select.value = Array.from(allThemes).includes(current) || current === "all" ? current : "all";
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  const hasMarks = Object.values(state.done).some(Boolean) || Object.values(state.bookmarks).some(Boolean);
+  if (!hasMarks) {
+    alert("No hi ha cap llibre marcat ni cap punt de llibre per reiniciar.");
+    return;
+  }
+  if (confirm("Vols reiniciar el curs? S'esborraran totes les marques de llibres llegits i els punts de llibre.")) {
+    state.done = {};
+    state.bookmarks = {};
+    localStorage.removeItem("lpp_done_items");
+    localStorage.removeItem("lpp_bookmarks");
+    render();
+    if (state.activeModalIdx >= 0) openModal(state.activeModalIdx);
+  }
+});
+
+// Theme
+const themeBtn = document.getElementById("themeBtn");
+if (localStorage.getItem("lpp_theme") === "dark") {
+  document.documentElement.setAttribute("data-theme", "dark");
+  themeBtn.textContent = "Mode dia";
+}
+themeBtn.addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("lpp_theme", "light");
+    themeBtn.textContent = "Mode nit";
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("lpp_theme", "dark");
+    themeBtn.textContent = "Mode dia";
+  }
+});
+
+// Filters
+function wireGroup(id, key) {
+  const el = document.getElementById(id);
+  el.querySelectorAll(".pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      el.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state[key] = btn.dataset.val;
+      render();
+    });
+  });
+}
+wireGroup("cursFilters", "curs");
+wireGroup("formatFilters", "format");
+
+const viewEl = document.getElementById("viewFilters");
+viewEl.querySelectorAll(".pill").forEach(btn => {
+  btn.classList.toggle("active", btn.dataset.val === state.view);
+  btn.addEventListener("click", () => {
+    viewEl.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.view = btn.dataset.val;
+    localStorage.setItem("lpp_view", state.view);
+    render();
+  });
+});
+
+document.getElementById("temaSelect").addEventListener("change", e => {
+  state.tema = e.target.value;
+  render();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+const COVER_EXTS = ["webp", "png", "jpg", "jpeg"];
+
+function getCoverBase(item) {
+  const firstHref = item.files[0].href;
+  return firstHref.replace(/^\.\/(PDF|Word)\//, "").replace(/\.(pdf|docx)$/i, "");
+}
+
+function onCoverLoad(img) {
+  const wrap = img.closest(".book-cover-wrap");
+  if (wrap) wrap.classList.add("has-cover-img");
+}
+
+function onCoverError(img) {
+  const nextIdx = Number(img.dataset.extIdx || 0) + 1;
+  if (nextIdx < COVER_EXTS.length) {
+    img.dataset.extIdx = String(nextIdx);
+    img.src = `./Portades/${img.dataset.base}.${COVER_EXTS[nextIdx]}`;
+  } else {
+    img.remove();
+  }
+}
+
+function buildCoverHTML(item, isDone, isBookmarked) {
+  const cornerRead = isDone ? `<div class="cover-corner-read" title="Llegit a classe">Llegit</div>` : "";
+  const bookmark = isBookmarked ? `<div class="cover-bookmark" title="Punt de llibre (següent a llegir)">★</div>` : "";
+  const base = getCoverBase(item);
+  const topRight = state.curs === "all" ? "" : `<span>${item.curs}</span>`;
+  return `
+    <div class="book-cover-wrap" style="background: ${item.color};">
+      ${getCoverSvg(item.motif)}
+      <img class="cover-img" src="./Portades/${base}.${COVER_EXTS[0]}" data-base="${base}" data-ext-idx="0" alt="${item.title}" onload="onCoverLoad(this)" onerror="onCoverError(this)">
+      <div class="cover-scrim"></div>
+      ${bookmark}
+      ${cornerRead}
+      <div class="cover-top">
+        <span>Nº ${item.num}</span>
+        ${topRight}
+      </div>
+      <div class="cover-middle">
+        <div class="cover-title">${item.title}</div>
+        <div class="cover-series">${item.series}</div>
+      </div>
+      <div class="cover-bottom">
+        <span>${item.format}</span>
+        <span>${item.files.some(f => f.type === "tasca") ? "+ Guia" : "Lectura"}</span>
+      </div>
+    </div>
+  `;
+}
+
+function buildSpineHTML(item, isDone, isBookmarked, globalIdx) {
+  const n = parseInt(item.num, 10) || 1;
+  const baseH = item.format === "Llibre" ? 268 : item.format === "Teatre" ? 248 : item.format === "Tutoria" ? 228 : 236;
+  const h = baseH + ((n * 7) % 18);
+  const w = item.format === "Llibre" ? 54 : item.format === "Teatre" ? 44 : 40;
+  const tip = `${item.title}${item.author ? " — " + item.author : ""} (${item.info})`;
+  return `
+    <div class="book-spine" tabindex="0" title="${tip.replace(/"/g, "&quot;")}"
+      style="background: ${item.color}; height: ${h}px; width: ${w}px;"
+      onclick="openModal(${globalIdx})"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(${globalIdx});}">
+      ${isBookmarked ? `<div class="spine-ribbon" title="Punt de llibre"></div>` : ""}
+      <div class="spine-num">${item.num}</div>
+      <div class="spine-title">${item.title}</div>
+      <div class="spine-bottom">${isDone ? "✓" : ""}</div>
+    </div>
+  `;
+}
+
+function renderShelf(title, subtitle, books) {
+  if (!books.length) return "";
+  const isSpines = state.view === "spines";
+  const bodyHTML = isSpines
+    ? `<div class="spines-shelf">${books.map(item => {
+        const isDone = !!state.done[item.id];
+        const isBookmarked = !!state.bookmarks[item.id];
+        const globalIdx = state.filteredList.findIndex(x => x.id === item.id);
+        return buildSpineHTML(item, isDone, isBookmarked, globalIdx);
+      }).join("")}</div>`
+    : `<div class="books-grid">${books.map(item => {
+        const isDone = !!state.done[item.id];
+        const isBookmarked = !!state.bookmarks[item.id];
+        const hasTasca = item.files.some(f => f.type === "tasca");
+        const globalIdx = state.filteredList.findIndex(x => x.id === item.id);
+        return `
+          <div class="book-card" tabindex="0" onclick="openModal(${globalIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(${globalIdx});}">
+            ${buildCoverHTML(item, isDone, isBookmarked)}
+            <div class="book-caption">
+              <div class="book-caption-title">${item.title}</div>
+              ${item.author ? `<div class="book-caption-author" style="font-size:0.75rem;color:var(--ink-soft);margin-bottom:0.15rem;">${item.author}</div>` : ""}
+              <div class="book-caption-meta">
+                <span>${item.info.split("·")[0].trim()}</span>
+                ${hasTasca ? `<span class="dot-tasca">· Amb guia</span>` : ""}
+                ${isBookmarked ? `<span class="dot-bookmark">· ★ Següent</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}</div>`;
+
+  return `
+    <section class="shelf-section">
+      <div class="shelf-header">
+        <div class="shelf-title-wrap">
+          <h2 class="shelf-title">${title}</h2>
+          <span class="shelf-sub">${subtitle}</span>
+        </div>
+        <span class="shelf-count">${books.length} ${books.length === 1 ? "volum" : "volums"}</span>
+      </div>
+      ${bodyHTML}
+    </section>
+  `;
+}
+
+function render() {
+  syncTemaOptions();
+  const allItems = getMergedItems();
+  const container = document.getElementById("shelvesContainer");
+  const filtered = allItems.filter(item => {
+    if (state.curs !== "all" && item.curs !== state.curs) return false;
+    if (state.format !== "all" && item.format !== state.format) return false;
+    if (state.tema !== "all" && !item.themes.includes(state.tema)) return false;
+    if (state.query) {
+      const hay = (item.title + " " + item.desc + " " + item.series + " " + item.debate + " " + item.themes.join(" ")).toLowerCase();
+      if (!hay.includes(state.query)) return false;
+    }
+    return true;
+  });
+
+  state.filteredList = filtered;
+
+  const doneCount = Object.values(state.done).filter(Boolean).length;
+  const bmCount = Object.values(state.bookmarks).filter(Boolean).length;
+  document.getElementById("counterBox").innerHTML =
+    `<span><strong>${filtered.length}</strong> / ${allItems.length} volums</span><span>·</span><span><strong>${doneCount}</strong> llegits</span>` +
+    (bmCount > 0 ? `<span>·</span><span><strong>${bmCount}</strong> ★</span>` : "");
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>Cap volum coincideix amb la cerca</h3>
+        <p>Prova de treure algun filtre o cercar una altra paraula clau.</p>
+      </div>`;
+    return;
+  }
+
+  if (state.curs === "all") {
+    const byTitle = (a, b) =>
+      a.title.replace(/^[¡¿]/, "").localeCompare(b.title.replace(/^[¡¿]/, ""), "ca");
+    const contes = filtered.filter(i => i.format === "Conte").sort(byTitle);
+    const teatre = filtered.filter(i => i.format === "Teatre").sort(byTitle);
+    const llibres = filtered.filter(i => i.format === "Llibre").sort(byTitle);
+    const tutoria = filtered.filter(i => i.format === "Tutoria").sort(byTitle);
+    state.filteredList = [...contes, ...teatre, ...llibres, ...tutoria];
+    container.innerHTML =
+      renderShelf("Contes", "Relats curts, fantasia al·legòrica i ciència-ficció", contes) +
+      renderShelf("Teatre", "Obres per llegir i representar a l'aula", teatre) +
+      renderShelf("Llibres", "Novel·les curtes i lectures extenses per capítols", llibres) +
+      renderShelf("Tutoria", "Convivència, món digital, articles i reculls", tutoria);
+    return;
+  }
+
+  state.filteredList = filtered;
+  const eso2 = filtered.filter(i => i.curs === "2n ESO");
+  const eso1 = filtered.filter(i => i.curs === "1r ESO");
+
+  container.innerHTML =
+    renderShelf("Col·lecció 2n d'ESO", "Nous relats, teatre i dilemes per al curs", eso2) +
+    renderShelf("Col·lecció 1r d'ESO", "Fons de biblioteca, mites i tutoria", eso1);
+}
+
+// Modal
+const backdrop = document.getElementById("modalBackdrop");
+
+function setEditMode(editing) {
+  state.isEditing = editing;
+  document.getElementById("modalViewPane").style.display = editing ? "none" : "flex";
+  document.getElementById("modalEditPane").style.display = editing ? "flex" : "none";
+  document.getElementById("modalEditBtn").style.display = editing ? "none" : "flex";
+}
+
+function addFileRowToForm(file = { label: "", href: "./PDF/", type: "secondary" }) {
+  const list = document.getElementById("edFilesList");
+  const row = document.createElement("div");
+  row.className = "edit-file-row";
+  row.innerHTML = `
+    <input type="text" class="ef-label" placeholder="Etiqueta (ex. Obrir PDF)" value="${file.label.replace(/"/g, "&quot;")}">
+    <input type="text" class="ef-href" placeholder="./PDF/nom.pdf" value="${file.href.replace(/"/g, "&quot;")}">
+    <select class="ef-type">
+      <option value="primary" ${file.type === "primary" ? "selected" : ""}>Principal</option>
+      <option value="tasca" ${file.type === "tasca" ? "selected" : ""}>Guia/Tasca</option>
+      <option value="secondary" ${file.type === "secondary" ? "selected" : ""}>Secundari</option>
+    </select>
+    <button type="button" class="btn-icon-del" title="Treure arxiu">&times;</button>
+  `;
+  row.querySelector(".btn-icon-del").onclick = () => row.remove();
+  list.appendChild(row);
+}
+
+function openEditor(item) {
+  document.getElementById("edTitle").value = item.title;
+  document.getElementById("edAuthor").value = item.author || "";
+  document.getElementById("edCurs").value = item.curs;
+  document.getElementById("edFormat").value = item.format;
+  document.getElementById("edSeries").value = item.series;
+  document.getElementById("edInfo").value = item.info;
+  document.getElementById("edDesc").value = item.desc;
+  document.getElementById("edDebate").value = item.debate;
+  document.getElementById("edThemes").value = item.themes.join(", ");
+
+  const list = document.getElementById("edFilesList");
+  list.innerHTML = "";
+  (item.files || []).forEach(f => addFileRowToForm(f));
+
+  document.getElementById("edResetItemBtn").style.display = state.edits[item.id] ? "inline" : "none";
+  setEditMode(true);
+}
+
+document.getElementById("edAddFileBtn").addEventListener("click", () => addFileRowToForm());
+document.getElementById("edCancelBtn").addEventListener("click", () => setEditMode(false));
+
+document.getElementById("edResetItemBtn").addEventListener("click", () => {
+  const item = state.filteredList[state.activeModalIdx];
+  if (!item) return;
+  if (confirm("Vols restaurar les dades originals d'aquesta fitxa?")) {
+    delete state.edits[item.id];
+    localStorage.setItem("lpp_item_edits", JSON.stringify(state.edits));
+    setEditMode(false);
+    render();
+    const newIdx = state.filteredList.findIndex(x => x.id === item.id);
+    openModal(newIdx >= 0 ? newIdx : 0);
+  }
+});
+
+document.getElementById("modalEditPane").addEventListener("submit", e => {
+  e.preventDefault();
+  const item = state.filteredList[state.activeModalIdx];
+  if (!item) return;
+
+  const files = Array.from(document.querySelectorAll("#edFilesList .edit-file-row"))
+    .map(row => ({
+      label: row.querySelector(".ef-label").value.trim(),
+      href: row.querySelector(".ef-href").value.trim(),
+      type: row.querySelector(".ef-type").value
+    }))
+    .filter(f => f.label && f.href);
+
+  const themes = document.getElementById("edThemes").value
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  state.edits[item.id] = {
+    title: document.getElementById("edTitle").value.trim() || item.title,
+    author: document.getElementById("edAuthor").value.trim(),
+    curs: document.getElementById("edCurs").value,
+    format: document.getElementById("edFormat").value,
+    series: document.getElementById("edSeries").value.trim(),
+    info: document.getElementById("edInfo").value.trim(),
+    desc: document.getElementById("edDesc").value.trim(),
+    debate: document.getElementById("edDebate").value.trim(),
+    themes,
+    files: files.length ? files : item.files
+  };
+
+  localStorage.setItem("lpp_item_edits", JSON.stringify(state.edits));
+  setEditMode(false);
+  render();
+  const newIdx = state.filteredList.findIndex(x => x.id === item.id);
+  openModal(newIdx >= 0 ? newIdx : 0);
+});
+
+function openModal(idx) {
+  if (idx < 0 || idx >= state.filteredList.length) return;
+  state.activeModalIdx = idx;
+  setEditMode(false);
+  const item = state.filteredList[idx];
+  const isDone = !!state.done[item.id];
+  const isBookmarked = !!state.bookmarks[item.id];
+
+  document.getElementById("modalCoverSlot").innerHTML = buildCoverHTML(item, isDone, isBookmarked);
+  document.getElementById("modalEditBtn").onclick = () => openEditor(item);
+
+  const bmBtn = document.getElementById("modalBookmarkBtn");
+  bmBtn.className = "modal-bookmark-btn" + (isBookmarked ? " is-bookmarked" : "");
+  bmBtn.innerHTML = isBookmarked ? "★ Treure punt de llibre" : "☆ Posar punt de llibre";
+  bmBtn.onclick = () => {
+    state.bookmarks[item.id] = !state.bookmarks[item.id];
+    localStorage.setItem("lpp_bookmarks", JSON.stringify(state.bookmarks));
+    render();
+    openModal(state.activeModalIdx);
+  };
+
+  const doneBtn = document.getElementById("modalDoneBtn");
+  doneBtn.className = "modal-done-btn" + (isDone ? " is-done" : "");
+  doneBtn.innerHTML = isDone ? "✓ Llegit a classe" : "Marcar com a llegit";
+  doneBtn.onclick = () => {
+    state.done[item.id] = !state.done[item.id];
+    localStorage.setItem("lpp_done_items", JSON.stringify(state.done));
+    render();
+    openModal(state.activeModalIdx);
+  };
+
+  document.getElementById("modalBadges").innerHTML = `
+    <span class="m-badge accent">${item.curs}</span>
+    <span class="m-badge">${item.format}</span>
+    <span class="m-badge">${item.info}</span>
+  `;
+
+  document.getElementById("modalTitle").textContent = item.title;
+  document.getElementById("modalSeries").textContent = item.author ? `${item.author} · ${item.series}` : item.series;
+  document.getElementById("modalDesc").textContent = item.desc;
+  document.getElementById("modalDebate").textContent = item.debate;
+  document.getElementById("modalTags").innerHTML = item.themes.map(t => `<span class="modal-tag">#${t}</span>`).join("");
+
+  document.getElementById("modalActions").innerHTML = item.files.map(f => {
+    const cls = f.type === "primary" ? "btn-primary" : (f.type === "tasca" ? "btn-tasca" : "btn-secondary");
+    return `<a class="btn ${cls}" href="${f.href}" target="_blank">${f.label}</a>`;
+  }).join("");
+
+  document.getElementById("modalIndexLabel").textContent = `${idx + 1} de ${state.filteredList.length}`;
+  document.getElementById("prevBtn").style.visibility = idx > 0 ? "visible" : "hidden";
+  document.getElementById("nextBtn").style.visibility = idx < state.filteredList.length - 1 ? "visible" : "hidden";
+
+  backdrop.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  backdrop.classList.remove("open");
+  document.body.style.overflow = "";
+  state.activeModalIdx = -1;
+}
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+document.getElementById("prevBtn").addEventListener("click", () => openModal(state.activeModalIdx - 1));
+document.getElementById("nextBtn").addEventListener("click", () => openModal(state.activeModalIdx + 1));
+
+document.addEventListener("keydown", e => {
+  if (!backdrop.classList.contains("open")) return;
+  if (e.key === "Escape") closeModal();
+  if (state.isEditing) return;
+  if (e.key === "ArrowLeft" && state.activeModalIdx > 0) openModal(state.activeModalIdx - 1);
+  if (e.key === "ArrowRight" && state.activeModalIdx < state.filteredList.length - 1) openModal(state.activeModalIdx + 1);
+});
+
+render();
+</script>
+</body>
+</html>
