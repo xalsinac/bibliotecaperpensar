@@ -1987,7 +1987,7 @@ const COVER_EXTS = ["webp", "png", "jpg", "jpeg"];
 
 function getCoverBase(item) {
   const firstHref = item.files[0].href;
-  return firstHref.replace(/^\.\/(PDF|Word)\//, "").replace(/\.(pdf|docx)$/i, "");
+  return firstHref.replace(/^.*\//, "").replace(/\.(pdf|docx)$/i, "");
 }
 
 function onCoverLoad(img) {
@@ -2000,6 +2000,17 @@ function onCoverError(img) {
   if (nextIdx < COVER_EXTS.length) {
     img.dataset.extIdx = String(nextIdx);
     img.src = `./Portades/${img.dataset.base}.${COVER_EXTS[nextIdx]}`;
+  } else if (!img.dataset.normTried) {
+    img.dataset.normTried = "1";
+    const dec = decodeURIComponent(img.dataset.base);
+    const alt = dec === dec.normalize("NFC") ? dec.normalize("NFD") : dec.normalize("NFC");
+    if (alt !== dec) {
+      img.dataset.base = encodeURIComponent(alt);
+      img.dataset.extIdx = "0";
+      img.src = `./Portades/${img.dataset.base}.${COVER_EXTS[0]}`;
+      return;
+    }
+    img.remove();
   } else {
     img.remove();
   }
@@ -2161,7 +2172,7 @@ function setEditMode(editing) {
   state.isEditing = editing;
   document.getElementById("modalViewPane").style.display = editing ? "none" : "flex";
   document.getElementById("modalEditPane").style.display = editing ? "flex" : "none";
-  document.getElementById("modalEditBtn").style.display = editing ? "none" : "flex";
+  document.getElementById("modalEditBtn").style.display = (editing || IS_PUBLIC_WEB) ? "none" : "flex";
 }
 
 function addFileRowToForm(file = { label: "", href: "./PDF/", type: "secondary" }) {
